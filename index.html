@@ -65,7 +65,7 @@ btn=p=>`<a class="go" href="${kp(p[0])}" aria-label="Смотреть: ${e(p[1])
 return `<article class="${seen[i]?'done':''}"><div class="grp"><span class="cov" aria-hidden="true">${x.e}${pimg(i)}</span><div><h2>${e(p0[1])}</h2>`+
 (one?`<p>${p0[2]}</p><p class="rate"><b>${p0[3]}</b> на Кинопоиске</p>${p0[4]?'':'<p class="no">Онлайн на Кинопоиске сейчас нет</p>'}`
 :`<ul>${x.p.map(p=>`<li><div><span>${e(p[1])}</span><small>${p[2]} · ${p[3]}</small></div>${btn(p)}</li>`).join('')}</ul>`)+
-`</div></div><div class="row"><span>${one?btn(p0):''}</span><button data-s="${i}" aria-pressed="${!!seen[i]}">${seen[i]?'✓ Просмотрено':'Отметить'}</button></div></article>`}).join('')};
+`</div></div><div class="row"><span>${one?btn(p0)+`<button class="cp" data-c="${kp(p0[0])}">Ссылка</button>`:''}</span><button data-s="${i}" aria-pressed="${!!seen[i]}">${seen[i]?'✓ Просмотрено':'Отметить'}</button></div></article>`}).join('')};
 let err2=false;
 const draw=()=>{if(G[tab])return drawG();const D=tab=='videos'?V:F,o=['Все','Непросмотренное',...new Set(D.map(x=>x.g)),...(tab=='videos'?new Set(D.map(x=>x.c)):[])];
 for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.t==tab);

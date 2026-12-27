@@ -54,7 +54,7 @@ const day=d=>{const[y,m,n]=d.split('-');return +n+' '+M[m-1]};
 const len=s=>{const h=s/3600|0,m=(s/60|0)%60,p=x=>String(x).padStart(2,'0');return(h?h+':'+p(m):m)+':'+p(s%60)};
 const url=x=>tab=='videos'?'https://www.youtube.com/watch?v='+x.id:'https://www.sspoisk.ru/film/'+x.id+'/';
 let G={comedy:[],toon:[]};
-const drawG=()=>{const D=G[tab],o=['Все','Непросмотренное','Есть онлайн'],kp=i=>'https://www.kinopoisk.ru/film/'+i+'/';
+const drawG=()=>{const D=G[tab],o=['Все','Непросмотренное','Есть онлайн'],kp=i=>'https://www.sspoisk.ru/film/'+i+'/';
 for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.t==tab);$('cred').hidden=true;
 $('chips').innerHTML=o.map(n=>`<button data-f="${n}" aria-pressed="${n==f}">${n}</button>`).join('');
 const L=D.filter(x=>f=='Все'||(f=='Есть онлайн'?x.p.some(p=>p[4]):!seen[x.p[0][0]]));

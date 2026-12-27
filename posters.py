@@ -13,6 +13,7 @@ FILMS = {  # вкладка «Фильмы»: id Кинопоиска -> (наз
     "387556": ("Хатико: Самый верный друг", 2009), "485311": ("Король говорит!", 2010),
     "723": ("Планета Ка-Пэкс", 2001),
 }
+YEARS = {"395709": 2012}  # в TMDB указан другой год, чем на Кинопоиске
 ALT = {  # запасное название, если по-русски не нашлось
     "535341": "Intouchables", "468571": "Last Vegas", "427122": "Zombieland", "395709": "A Thousand Words",
     "602749": "War Dogs", "419200": "Kick-Ass", "18120": "Twin Sitters", "458": "Monsters, Inc.",
@@ -62,6 +63,7 @@ def main():
     for group in json.load(open("lists.json", encoding="utf-8")).values():
         for card in group:
             kid, title, year = card["p"][0][:3]
+            year = YEARS.get(kid, year)
             want.setdefault(kid, (title, year))
     try:
         old = json.load(open("posters.json", encoding="utf-8"))

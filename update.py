@@ -11,7 +11,7 @@ CHANNELS = {
     "UCwipTluVS2mjuhPtx2WU7eQ": ("Дима Масленников", "Шоу"),
     "UC8M5YVWQan_3Elm-URehz9w": ("Utopia Show", "Познавательное"),
     "UC2Ru64PHqW4FxoP0xhQRvJg": ("ТОПЛЕС", "Познавательное"),
-    "UCSaVoRErW4kqKsDqExs2MXA": ("SciOne", "Познавательное"),
+    "UCUHQKxU-_DWsrwBxlKWgsew": ("ЕГОР ШКРЕД", "Шоу"),
     "UCY6zVRa3Km52bsBmpyQnk6A": ("Vert Dider", "Познавательное"),
     "UCQdPrDypfQeY5euAPbdc11g": ("Физика от Побединского", "Познавательное"),
 }

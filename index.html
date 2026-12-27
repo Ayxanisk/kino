@@ -50,7 +50,7 @@ let tab='videos',f='Все';
 const M='янв фев мар апр мая июн июл авг сен окт ноя дек'.split(' ');
 const day=d=>{const[y,m,n]=d.split('-');return +n+' '+M[m-1]};
 const len=s=>{const h=s/3600|0,m=(s/60|0)%60,p=x=>String(x).padStart(2,'0');return(h?h+':'+p(m):m)+':'+p(s%60)};
-const url=x=>tab=='videos'?'https://www.youtube.com/watch?v='+x.id:'https://www.kinopoisk.ru/film/'+x.id+'/';
+const url=x=>tab=='videos'?'https://www.youtube.com/watch?v='+x.id:'https://www.sspoisk.ru/film/'+x.id+'/';
 const draw=()=>{const D=tab=='videos'?V:F,o=['Все','Непросмотренное',...new Set(D.map(x=>x.g)),...(tab=='videos'?new Set(D.map(x=>x.c)):[])];
 for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.t==tab);
 $('chips').innerHTML=o.map(n=>`<button data-f="${e(n)}" aria-pressed="${n==f}">${e(n)}</button>`).join('');

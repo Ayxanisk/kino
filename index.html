@@ -65,7 +65,7 @@ btn=p=>`<a class="go${p[4]?'':' inf'}" href="${kp(p[0])}" aria-label="${p[4]?'С
 return `<article class="${seen[i]?'done':''}"><div class="grp"><span class="cov" aria-hidden="true">${x.e}${pimg(i)}</span><div><h2>${e(p0[1])}</h2>`+
 (one?`<p>${p0[2]}</p><p class="rate"><b>${p0[3]}</b> на Кинопоиске</p>${p0[4]?'':'<p class="no">Онлайн на Кинопоиске сейчас нет</p>'}`
 :`<ul>${x.p.map(p=>`<li><div><span>${e(p[1])}</span><small>${p[2]} · ${p[3]}</small></div>${btn(p)}</li>`).join('')}</ul>`)+
-`</div></div><div class="row"><span>${one?btn(p0)+`<button class="cp" data-c="${kp(p0[0])}">Ссылка</button>`:''}</span><button data-s="${i}" aria-pressed="${!!seen[i]}">${seen[i]?'✓ Просмотрено':'Отметить'}</button></div></article>`}).join('')};
+`</div></div><div class="row"><span>${one?btn(p0):''}</span><button data-s="${i}" aria-pressed="${!!seen[i]}">${seen[i]?'✓ Просмотрено':'Отметить'}</button></div></article>`}).join('')};
 let err2=false;
 const draw=()=>{if(G[tab])return drawG();const D=tab=='videos'?V:F,o=['Все','Непросмотренное',...new Set(D.map(x=>x.g)),...(tab=='videos'?new Set(D.map(x=>x.c)):[])];
 for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.t==tab);
@@ -85,7 +85,7 @@ const showTab=()=>{const t=document.querySelector('.tabs'),b=t.querySelector('[a
 new MutationObserver(showTab).observe(document.querySelector('.tabs'),{subtree:true,attributeFilter:['aria-pressed']});
 addEventListener('hashchange',go);go();showTab();
 fetch('posters.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{T=d;const n=Object.keys(d).length>0;$('tmdb').dataset.on=n?1:'';if(tab!='videos')draw()}).catch(()=>{});
-fetch('lists.json?v=2',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{for(const k in G)G[k]=d[k]||[];if(G[tab])draw()}).catch(()=>{err2=true;if(G[tab])draw()});
+fetch('lists.json?v=3',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{for(const k in G)G[k]=d[k]||[];if(G[tab])draw()}).catch(()=>{err2=true;if(G[tab])draw()});
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 get('https://raw.githubusercontent.com/Ayxanisk/kino/main/videos.json').catch(()=>get('videos.json')).then(d=>{V=d.videos;upd=d.updated;draw()}).catch(()=>{err=true;draw()});
 }</script></body></html>

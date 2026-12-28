@@ -1,5 +1,5 @@
 """Собирает новые видео с каналов YouTube в videos.json. Запускается GitHub Actions."""
-import datetime as dt, json, re, time, urllib.request, xml.etree.ElementTree as ET
+import datetime as dt, json, time, urllib.request, xml.etree.ElementTree as ET
 
 DAYS = 60       # сколько дней видео остаётся в списке
 PER_CHANNEL = 12
@@ -36,17 +36,6 @@ def load(cid):
             time.sleep(5 * (attempt + 1))
 
 
-def length(vid):
-    """Длительность в секундах. Если YouTube не отдал страницу, просто не показываем её."""
-    try:
-        req = urllib.request.Request("https://www.youtube.com/watch?v=" + vid, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            m = re.search(r'"lengthSeconds":"(\d+)"', r.read().decode("utf-8", "replace"))
-            return int(m[1]) if m else 0
-    except Exception:
-        return 0
-
-
 def parse(root, name, topic):
     for e in root.findall("a:entry", NS):
         vid = e.findtext("y:videoId", namespaces=NS)
@@ -77,11 +66,6 @@ def main():
                 v["s"] = known[v["id"]]["s"]
         fresh = sorted((v for v in fresh if v["d"] >= limit), key=lambda v: v["d"], reverse=True)
         out += fresh[:PER_CHANNEL]
-    for v in out:
-        if not v.get("s"):
-            v["s"] = length(v["id"])
-            if not v["s"]:
-                del v["s"]
     if not ok:
         raise SystemExit("YouTube не ответил ни по одному каналу, список не изменён")
     out.sort(key=lambda v: v["d"], reverse=True)

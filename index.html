@@ -87,5 +87,5 @@ addEventListener('hashchange',go);go();showTab();
 fetch('posters.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{T=d;const n=Object.keys(d).length>0;$('tmdb').dataset.on=n?1:'';if(tab!='videos')draw()}).catch(()=>{});
 fetch('lists.json?v=3',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{for(const k in G)G[k]=d[k]||[];if(G[tab])draw()}).catch(()=>{err2=true;if(G[tab])draw()});
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-get('https://raw.githubusercontent.com/Ayxanisk/kino/main/videos.json').catch(()=>get('videos.json')).then(d=>{V=d.videos;upd=d.updated;draw()}).catch(()=>{err=true;draw()});
+get('videos.json?t='+Math.floor(Date.now()/3e5)).catch(()=>get('https://raw.githubusercontent.com/Ayxanisk/kino/main/videos.json')).then(d=>{V=d.videos;upd=d.updated;draw()}).catch(()=>{err=true;draw()});
 }</script></body></html>

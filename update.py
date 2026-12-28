@@ -18,8 +18,6 @@ CHANNELS = {
     "UC8M5YVWQan_3Elm-URehz9w": ("Utopia Show", "Познавательное"),
     "UC2Ru64PHqW4FxoP0xhQRvJg": ("ТОПЛЕС", "Познавательное"),
     "UCUHQKxU-_DWsrwBxlKWgsew": ("ЕГОР ШКРЕД", "Шоу"),
-    "UCY6zVRa3Km52bsBmpyQnk6A": ("Vert Dider", "Познавательное"),
-    "UCQdPrDypfQeY5euAPbdc11g": ("Физика от Побединского", "Познавательное"),
 }
 SKIP = {"yjsuIcjl0QA", "hWK0FngsT7A"}
 NS = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}

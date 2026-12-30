@@ -90,11 +90,11 @@ $('chips').innerHTML=o.map(n=>`<button data-f="${n}" aria-pressed="${n==f}">${n}
 const L=D.filter(x=>f=='Все'||(f=='Есть онлайн'?x.p.some(p=>p[4]):!seen[x.p[0][0]]));
 $('info').textContent=D.length?'Показано: '+L.length+'. Ссылки ведут на Кинопоиск. Если под фильмом написано, что онлайн его нет, откроется страница с трейлером и описанием. Проверено 28 декабря 2026.':err2?'Список не загрузился. Обнови страницу.':'Загружаю список…';
 $('list').innerHTML=L.map(x=>{const i=x.p[0][0],one=x.p.length==1,p0=x.p[0],
-btn=p=>`<a class="go" href="${kp(p[0])}" aria-label="Смотреть: ${e(p[1])}">Смотреть</a>`;
+btn=p=>`<a class="go" href="${p[5]||kp(p[0])}" aria-label="Смотреть: ${e(p[1])}">Смотреть</a>`;
 return `<article class="${seen[i]?'done':''}"><div class="grp"><span class="cov" aria-hidden="true">${x.e}${pimg(i)}</span><div><h2>${e(p0[1])}</h2>`+
 (one?`<p>${p0[2]}</p><p class="rate"><b>${p0[3]}</b> на Кинопоиске</p>${p0[4]?'':'<p class="no">Онлайн на Кинопоиске сейчас нет</p>'}`
 :`<ul>${x.p.map(p=>`<li><div><span>${e(p[1])}</span><small>${p[2]} · ${p[3]}</small></div>${btn(p)}</li>`).join('')}</ul>`)+
-`</div></div><div class="row"><span>${one?btn(p0)+`<button class="cp" data-c="${kp(p0[0])}">Ссылка</button>`:''}</span><button data-s="${i}" aria-pressed="${!!seen[i]}">${seen[i]?'✓ Просмотрено':'Отметить'}</button></div></article>`}).join('')};
+`</div></div><div class="row"><span>${one?btn(p0)+`<button class="cp" data-c="${p0[5]||kp(p0[0])}">Ссылка</button>`:''}</span><button data-s="${i}" aria-pressed="${!!seen[i]}">${seen[i]?'✓ Просмотрено':'Отметить'}</button></div></article>`}).join('')};
 let err2=false;
 const HY=[['blue','-7%','-9%','30vw','56vw',-14,0],['lilac','14%','-15%','24vw','44vw',8,-2],['pink','78%','-11%','29vw','54vw',14,-3],['lilac','62%','-17%','23vw','42vw',-6,-5],['pink','-9%','33%','24vw','42vw',10,-4],['blue','84%','31%','24vw','42vw',-10,-1],['lilac','-7%','66%','31vw','58vw',12,-3],['blue','17%','78%','26vw','50vw',-8,-6],['pink','42%','83%','24vw','46vw',4,-2],['lilac','61%','77%','26vw','50vw',10,-4],['blue','77%','64%','31vw','58vw',-12,0]];
 $('fl').innerHTML=HY.map(h=>`<img class="hy" src="img/hydrangea-${h[0]}.svg" alt="" style="--x:${h[1]};--y:${h[2]};--w:min(${h[3]},380px);--m:${h[4]};--r:${h[5]}deg;--d:${h[6]}s">`).join('');

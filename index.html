@@ -92,7 +92,7 @@ $('info').textContent=D.length?'Показано: '+L.length+'. Ссылки в�
 const own=tab=='toon'&&f=='Все'?`<article><div class="grp"><a class="cov" href="img/skazka.jpg" aria-label="Открыть постер целиком">✨<img class="tp" src="img/skazka.jpg" alt="Сказочный постер «Жила-была…»"></a><div><h2>Жила-была…</h2><p>2026</p><p>Новогодняя сказка</p></div></div><div class="row"><span><a class="go" href="#letter">Открыть письмо</a></span></div></article>`:'';
 $('list').innerHTML=own+L.map(x=>{const i=x.p[0][0],one=x.p.length==1,p0=x.p[0],
 btn=p=>`<a class="go" href="${p[5]||kp(p[0])}" aria-label="Смотреть: ${e(p[1])}">Смотреть</a>`;
-return `<article class="${seen[i]?'done':''}"><div class="grp"><span class="cov" aria-hidden="true">${x.e}${pimg(i)}</span><div><h2>${e(p0[1])}</h2>`+
+return `<article class="${seen[i]?'done':''}"><div class="grp">${p0[6]?`<a class="cov" href="${e(p0[6])}" aria-label="Открыть постер целиком">${x.e}<img class="tp" src="${e(p0[6])}" alt="" loading="lazy"></a>`:`<span class="cov" aria-hidden="true">${x.e}${pimg(i)}</span>`}<div><h2>${e(p0[1])}</h2>`+
 (one?`<p>${p0[2]}</p><p class="rate"><b>${p0[3]}</b> на Кинопоиске</p>${p0[4]?'':'<p class="no">Онлайн на Кинопоиске сейчас нет</p>'}`
 :`<ul>${x.p.map(p=>`<li><div><span>${e(p[1])}</span><small>${p[2]} · ${p[3]}</small></div>${btn(p)}</li>`).join('')}</ul>`)+
 `</div></div><div class="row"><span>${one?btn(p0)+`<button class="cp" data-c="${p0[5]||kp(p0[0])}">Ссылка</button>`:''}</span><button data-s="${i}" aria-pressed="${!!seen[i]}">${seen[i]?'✓ Просмотрено':'Отметить'}</button></div></article>`}).join('')};
